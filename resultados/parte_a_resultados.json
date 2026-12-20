@@ -1,0 +1,149 @@
+{
+  "errores": [
+    {
+      "id": "E1",
+      "linea": "Línea 11: GAMMA = 0.0",
+      "error": "Descuento nulo: el retorno se reduce a la recompensa inmediata.",
+      "teoria": "El retorno G_t = sum_{k>=0} gamma^k * r_{t+k} mide el valor total a largo plazo. Con gamma = 0 solo sobrevive r_t, así que Q(s,a) deja de representar el valor del estado y el problema se degrada a un bandido multi-brazo: no hay propagación de valor desde estados futuros y la función Q no puede guiar una política secuencial.",
+      "correccion": "GAMMA = 0.95 (descuento válido; en CartPole basta mirar ~20 pasos)."
+    },
+    {
+      "id": "E2",
+      "linea": "Línea 14: a = np.argmax(Q[s])  (y constantes EPSILON/EPS_MIN/EPS_DECAY sin usar)",
+      "error": "Política puramente explotadora desde el primer episodio: no hay exploración.",
+      "teoria": "Con Q inicializado en ceros, argmax desempata siempre por la acción 0. El agente nunca ejecuta la acción 1, nunca recibe la señal de que puede sostener la vara y Q se queda en valores sesgados a la acción 0. Sin exploración la política de comportamiento no descubre acciones mejores: la política greedy es prematura.",
+      "correccion": "Política epsilon-greedy: con probabilidad epsilon elegir acción aleatoria y con 1-epsilon argmax Q(s); epsilon = max(EPS_MIN, epsilon * EPS_DECAY) con EPS_DECAY = 0.998."
+    },
+    {
+      "id": "E3",
+      "linea": "Línea 17: Q[s][a] = ALPHA * (r + GAMMA * np.max(Q[s2]) - Q[s][a])",
+      "error": "Asignación (=) del error TD en lugar de incremento (+=) de la regla de Q-Learning.",
+      "teoria": "La regla de actualización es Q(s,a) <- Q(s,a) + alpha * [r + gamma * max_a' Q(s',a') - Q(s,a)]. Con '=' se borra el valor acumulado y Q(s,a) pasa a valer alpha veces el error TD (un número pequeño, con signo del error): la función Q no converge ni acumula evidencia entre visitas.",
+      "correccion": "Q[s][a] += ALPHA * (objetivo - Q[s][a])."
+    },
+    {
+      "id": "E4",
+      "linea": "Líneas 16-17: done = done or trunc  y  objetivo = r + GAMMA * np.max(Q[s2]) siempre",
+      "error": "No distingue terminación (terminated) de truncamiento (truncated) y bootstrapea en estado terminal.",
+      "teoria": "En un estado terminal (la vara cae: terminated = True) el valor futuro es 0 por definición, así que el objetivo TD debe ser solo r. Al hacer max(Q[s2]) se inyecta el valor arbitrario del estado siguiente en el objetivo, sesgando Q(s,a). En cambio, cuando termina el episodio por límite de tiempo (truncated = True) el estado s' es real y puede bootstrappearse; por eso terminación y truncamiento necesitan ramas distintas.",
+      "correccion": "objetivo = r si terminated; si no, r + GAMMA * max(Q[s2]). El bucle se detiene con done = terminated or truncated."
+    }
+  ],
+  "hiperparametros": {
+    "N_BINS": 10,
+    "LIMITES": [
+      [
+        -2.4,
+        2.4
+      ],
+      [
+        -3.0,
+        3.0
+      ],
+      [
+        -0.3,
+        0.3
+      ],
+      [
+        -3.0,
+        3.0
+      ]
+    ],
+    "ALPHA": 0.1,
+    "GAMMA_CORREGIDO": 0.95,
+    "GAMMA_ROTO": 0.0,
+    "EPSILON_INICIAL": 1.0,
+    "EPS_MIN": 0.01,
+    "EPS_DECAY_CORREGIDO": 0.998,
+    "EPS_DECAY_ROTO": 1.0,
+    "N_EPISODIOS": 3000,
+    "SEMILLA": 42,
+    "EVAL_EPISODIOS": 20
+  },
+  "roto": {
+    "recompensa_media_ultimos_100": 9.32,
+    "recompensa_media_ultimos_500": 9.35,
+    "recompensa_maxima": 11.0,
+    "evaluacion": {
+      "media": 9.4,
+      "maxima": 10.0,
+      "minima": 8.0,
+      "desviacion": 0.66,
+      "exitos_500": 0,
+      "por_episodio": [
+        9.0,
+        10.0,
+        9.0,
+        8.0,
+        10.0,
+        8.0,
+        10.0,
+        10.0,
+        9.0,
+        9.0,
+        9.0,
+        10.0,
+        9.0,
+        9.0,
+        10.0,
+        10.0,
+        10.0,
+        9.0,
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "corregido": {
+    "recompensa_media_ultimos_100": 148.68,
+    "recompensa_media_ultimos_500": 150.29,
+    "recompensa_maxima": 392.0,
+    "primer_episodio_ma100_ge_100": 809,
+    "epsilon_en_primer_episodio_ma100_ge_100": 0.1984,
+    "primer_episodio_ma100_ge_200": null,
+    "primer_episodio_epsilon_minimo": 2302,
+    "evaluacion": {
+      "media": 170.95,
+      "maxima": 274.0,
+      "minima": 91.0,
+      "desviacion": 42.17,
+      "exitos_500": 0,
+      "por_episodio": [
+        146.0,
+        158.0,
+        145.0,
+        91.0,
+        137.0,
+        149.0,
+        212.0,
+        144.0,
+        163.0,
+        126.0,
+        147.0,
+        199.0,
+        221.0,
+        223.0,
+        274.0,
+        214.0,
+        177.0,
+        146.0,
+        143.0,
+        204.0
+      ]
+    }
+  },
+  "tabla_evaluacion": [
+    {
+      "agente": "Roto",
+      "recompensa_promedio": 9.4,
+      "recompensa_maxima": 10.0,
+      "recompensa_minima": 8.0
+    },
+    {
+      "agente": "Corregido",
+      "recompensa_promedio": 170.95,
+      "recompensa_maxima": 274.0,
+      "recompensa_minima": 91.0
+    }
+  ]
+}

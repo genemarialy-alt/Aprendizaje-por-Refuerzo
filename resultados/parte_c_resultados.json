@@ -1,0 +1,162 @@
+{
+  "entorno": {
+    "nombre": "EntornoInventario (inventario diario, Python puro)",
+    "estado": "stock entero 0..30 (31 estados); el día 0..29 es contador interno",
+    "acciones": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "n_acciones": 4,
+    "stock_inicial": 12,
+    "dias": 30,
+    "precio": 10.0,
+    "costo_unitario": 5.0,
+    "costo_fijo": 8.0,
+    "costo_almacen": 0.5,
+    "penalizacion_quiebre": 4.0,
+    "demanda": "Poisson(4) truncada en 12",
+    "q_table_shape": [
+      31,
+      4
+    ]
+  },
+  "hiperparametros": {
+    "episodios": 3000,
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "epsilon_inicial": 1.0,
+    "epsilon_min": 0.05,
+    "epsilon_decay": 0.998,
+    "semilla": 42,
+    "evaluacion_episodios": 50
+  },
+  "entrenamiento": {
+    "media_primeros_100": 52.78,
+    "media_ultimos_100": 396.62,
+    "media_ultimos_500": 421.5,
+    "primer_episodio_ma100_ge_200": 311,
+    "primer_episodio_ma100_ge_300": 536,
+    "epsilon_final": 0.05
+  },
+  "evaluacion": {
+    "aprendida": {
+      "media": 428.66,
+      "desviacion": 59.95,
+      "maxima": 557.0,
+      "minima": 298.0
+    },
+    "aleatoria": {
+      "media": 15.02,
+      "desviacion": 82.01,
+      "maxima": 247.0,
+      "minima": -168.0
+    },
+    "siempre_12": {
+      "media": -87.42,
+      "desviacion": 58.3,
+      "maxima": 38.0,
+      "minima": -216.0
+    },
+    "siempre_18": {
+      "media": -90.55,
+      "desviacion": 58.27,
+      "maxima": 35.0,
+      "minima": -219.0
+    },
+    "nunca_pedir": {
+      "media": -321.2,
+      "desviacion": 41.36,
+      "maxima": -230.5,
+      "minima": -413.5
+    },
+    "heuristica_sS": {
+      "media": 415.59,
+      "desviacion": 59.06,
+      "maxima": 539.5,
+      "minima": 279.0
+    }
+  },
+  "politica_aprendida": {
+    "0": 12,
+    "1": 18,
+    "2": 12,
+    "3": 18,
+    "4": 6,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0
+  },
+  "demo": {
+    "recompensa_total": 397.5,
+    "pasos": 30,
+    "pedidos_realizados": 11,
+    "unidades_pedidas": 132,
+    "perdidas_promedio": 0.07
+  },
+  "version_ingenua": {
+    "descripcion": "Recompensa sin costo de compra: R = 10*ventas - 0.5*stock_final - 4*ventas_perdidas (iteración fallida)",
+    "episodios": 2000,
+    "recompensa_ingenua_media": 877.75,
+    "recompensa_real_media": 127.23,
+    "recompensa_real_aprendida": 428.66,
+    "accion_mas_frecuente": 18,
+    "politica": {
+      "0": 12,
+      "1": 0,
+      "2": 12,
+      "3": 18,
+      "4": 18,
+      "5": 12,
+      "6": 6,
+      "7": 18,
+      "8": 6,
+      "9": 18,
+      "10": 18,
+      "11": 18,
+      "12": 18,
+      "13": 18,
+      "14": 18,
+      "15": 18,
+      "16": 12,
+      "17": 12,
+      "18": 12,
+      "19": 6,
+      "20": 18,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 18,
+      "30": 0
+    }
+  }
+}

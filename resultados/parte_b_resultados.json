@@ -1,0 +1,101 @@
+{
+  "exploracion": {
+    "observacion_low": [
+      -1.2,
+      -0.07
+    ],
+    "observacion_high": [
+      0.6,
+      0.07
+    ],
+    "n_acciones": 3,
+    "recompensas_5_aleatorios": [
+      -200.0,
+      -200.0,
+      -200.0,
+      -200.0,
+      -200.0
+    ],
+    "pasos_5_aleatorios": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "media_5_aleatorios": -200.0,
+    "random_100": {
+      "media": -200.0,
+      "minima": -200.0,
+      "maxima": -200.0,
+      "exitos": 0,
+      "pasos_promedio": 200.0
+    }
+  },
+  "configuracion": {
+    "N_BINS_POS": 25,
+    "N_BINS_VEL": 25,
+    "Q_TABLE_SHAPE": [
+      25,
+      25,
+      3
+    ],
+    "Q_TABLE_ENTRADAS": 1875,
+    "N_EPISODIOS": 6000,
+    "ALPHA": 0.2,
+    "GAMMA": 0.99,
+    "EPSILON_INICIAL": 1.0,
+    "EPS_MIN": 0.01,
+    "EPS_DECAY": 0.9995,
+    "SEMILLA": 42,
+    "pasos_maximos": 200,
+    "acciones": 3
+  },
+  "entrenamiento": {
+    "media_primeros_100": -200.0,
+    "media_ultimos_100": -181.83,
+    "media_ultimos_500": -179.86,
+    "mejor_recompensa": -109.0,
+    "mejor_pasos": 109,
+    "primer_exito": 1955,
+    "episodios_con_exito": 1544,
+    "epsilon_final": 0.0498,
+    "primer_episodio_ma100_ge_menos180": 4375,
+    "primer_episodio_ma100_ge_menos150": null
+  },
+  "evaluacion": {
+    "media": -186.75,
+    "maxima": -166.0,
+    "minima": -200.0,
+    "exitos": 19,
+    "n_episodios": 20,
+    "pasos_promedio": 186.8,
+    "pasos_min": 166,
+    "pasos_max": 200,
+    "recompensas": [
+      -180.0,
+      -170.0,
+      -172.0,
+      -170.0,
+      -200.0,
+      -198.0,
+      -198.0,
+      -166.0,
+      -175.0,
+      -178.0,
+      -199.0,
+      -197.0,
+      -198.0,
+      -197.0,
+      -199.0,
+      -197.0,
+      -198.0,
+      -174.0,
+      -197.0,
+      -172.0
+    ],
+    "mejor_trayectoria_pasos": 166,
+    "mejor_trayectoria_pos_min": -1.2,
+    "mejor_trayectoria_pos_max": 0.518
+  }
+}
